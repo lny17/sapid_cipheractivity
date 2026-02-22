@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Simple Secret Code</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f0f4ff;
+            padding: 20px;
+            margin: 0;
+        }
+
+        .container {
+            max-width: 550px;
+            margin: 0 auto;
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(108, 145, 255, 0.2);
+        }
+
+        h2 {
+            text-align: center;
+            color: #2c3e50;
+            margin-top: 0;
+            font-size: 28px;
+        }
+
+        .box {
+            background: #f8faff;
+            padding: 18px;
+            margin-top: 20px;
+            border-radius: 12px;
+            border: 1px solid #d9e2ff;
+            transition: all 0.2s;
+        }
+
+        .box:hover {
+            border-color: #6c91ff;
+            box-shadow: 0 2px 8px rgba(108, 145, 255, 0.1);
+        }
+
+        h3 {
+            margin: 0 0 12px 0;
+            color: #34495e;
+            font-size: 18px;
+            border-bottom: 1px solid #d9e2ff;
+            padding-bottom: 8px;
+        }
+
+        textarea, input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #d0d9ff;
+            border-radius: 8px;
+            outline: none;
+            font-family: inherit;
+            font-size: 14px;
+            box-sizing: border-box;
+            background: white;
+        }
+
+        textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        textarea:focus, input:focus {
+            border-color: #6c91ff;
+            box-shadow: 0 0 0 3px rgba(108, 145, 255, 0.1);
+        }
+
+        button {
+            padding: 10px 20px;
+            background: #6c91ff;
+            border: none;
+            color: white;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-top: 12px;
+            font-size: 15px;
+            font-weight: 500;
+            transition: all 0.2s;
+            width: 100%;
+        }
+
+        button:hover {
+            background: #5478e6;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 8px rgba(108, 145, 255, 0.3);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        .key-box {
+            background: linear-gradient(135deg, #6c91ff 0%, #8aadff 100%);
+            color: white;
+            text-align: center;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 5px;
+        }
+
+        .key-box b {
+            font-size: 18px;
+        }
+
+        .key-box small {
+            display: block;
+            margin-top: 5px;
+            opacity: 0.9;
+            font-size: 13px;
+        }
+
+        .output {
+            background: #2c3e50;
+            color: #00ff9d;
+            padding: 15px;
+            margin-top: 10px;
+            border-radius: 8px;
+            word-break: break-word;
+            font-family: 'Courier New', monospace;
+            border: 1px solid #34495e;
+        }
+
+        .msg {
+            background: #fff3cd;
+            color: #856404;
+            padding: 12px 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+            border-left: 4px solid #ffc107;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .success-msg {
+            background: #d4edda;
+            color: #155724;
+            border-left-color: #28a745;
+        }
+
+        .copy-btn {
+            background: #34495e;
+            margin-top: 5px;
+            font-size: 13px;
+            padding: 8px;
+        }
+
+        .copy-btn:hover {
+            background: #2c3e50;
+        }
+
+        .stats {
+            font-size: 12px;
+            color: #7f8c8d;
+            margin-top: 8px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .footer-note {
+            text-align: center;
+            margin-top: 20px;
+            color: #95a5a6;
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container" id="app">
+    <h2>🔐 Secret Code Maker</h2>
+
+    <div class="key-box">
+        <div style="font-size: 14px; margin-bottom: 5px;">Your Secret Key</div>
+        <div style="font-size: 32px; font-weight: bold;" id="keyDisplay">1</div>
+        <small>Use same key to decrypt messages</small>
+    </div>
+
+    <div class="box">
+        <h3>🔑 Change Key (1-10)</h3>
+        <div>
+            <input type="number" id="newKey" min="1" max="10" value="1" required>
+            <button type="button" onclick="updateKey()">Update Key</button>
+        </div>
+    </div>
+
+    <div class="box">
+        <h3>🔒 Encrypt Message</h3>
+        <div>
+            <textarea id="encryptText" placeholder="Type your secret message here..."></textarea>
+            <button type="button" onclick="encryptMessage()">Encrypt Now</button>
+        </div>
+    </div>
+
+    <div class="box">
+        <h3>🔓 Decrypt Message</h3>
+        <div>
+            <textarea id="decryptText" placeholder="Paste encrypted code here..."></textarea>
+            <button type="button" onclick="decryptMessage()">Decrypt Now</button>
+        </div>
+    </div>
+
+    <div id="resultBox" class="box" style="background: #e3f2fd; display: none;">
+        <h3>📋 Result</h3>
+        <div class="output" id="result"></div>
+        <div class="stats">
+            <span id="resultLength">Length: 0 characters</span>
+            <button class="copy-btn" onclick="copyResult()">📋 Copy</button>
+        </div>
+    </div>
+
+    <div id="messageBox" class="msg" style="display: none;"></div>
+
+    <div class="footer-note">
+        ⚡ Simple Caesar Cipher - Each letter shifts by your key number
+    </div>
+</div>
+
+<script>
+
+let currentKey = parseInt(localStorage.getItem('secretKey')) || Math.floor(Math.random() * 10) + 1;
+let currentResult = '';
+let currentMessage = '';
+
+
+document.addEventListener('DOMContentLoaded', function() {
+    updateKeyDisplay();
+    document.getElementById('newKey').value = currentKey;
+});
+
+
+function encryptText(text, key) {
+    let result = "";
+    for (let i = 0; i < text.length; i++) {
+        result += String.fromCharCode(text.charCodeAt(i) + key);
+    }
+    return btoa(result); 
+}
+
+
+function decryptText(secret, key) {
+    try {
+        let decoded = atob(secret); 
+        let result = "";
+        for (let i = 0; i < decoded.length; i++) {
+            result += String.fromCharCode(decoded.charCodeAt(i) - key);
+        }
+        return result;
+    } catch (e) {
+        return false;
+    }
+}
+
+
+function updateKey() {
+    let newKey = document.getElementById('newKey').value;
+    if (newKey && !isNaN(newKey) && newKey >= 1 && newKey <= 10) {
+        currentKey = parseInt(newKey);
+        localStorage.setItem('secretKey', currentKey);
+        updateKeyDisplay();
+        showMessage("🔑 Key updated to: " + currentKey, 'success');
+    } else {
+        showMessage("⚠️ Please enter a valid number (1-10)", 'error');
+    }
+}
+
+
+function encryptMessage() {
+    let text = document.getElementById('encryptText').value;
+    if (text.trim() === '') {
+        showMessage("⚠️ Please enter a message to encrypt", 'error');
+        return;
+    }
+    
+    currentResult = encryptText(text, currentKey);
+    document.getElementById('result').textContent = currentResult;
+    document.getElementById('resultLength').textContent = `Length: ${currentResult.length} characters`;
+    document.getElementById('resultBox').style.display = 'block';
+    showMessage("✅ Message encrypted!", 'success');
+    
+   
+    document.getElementById('decryptText').value = '';
+}
+
+
+function decryptMessage() {
+    let secret = document.getElementById('decryptText').value;
+    if (secret.trim() === '') {
+        showMessage("⚠️ Please enter a code to decrypt", 'error');
+        return;
+    }
+    
+    let decrypted = decryptText(secret, currentKey);
+    if (decrypted !== false) {
+        currentResult = decrypted;
+        document.getElementById('result').textContent = currentResult;
+        document.getElementById('resultLength').textContent = `Length: ${currentResult.length} characters`;
+        document.getElementById('resultBox').style.display = 'block';
+        showMessage("✅ Message decrypted!", 'success');
+        
+        
+        document.getElementById('encryptText').value = '';
+    } else {
+        showMessage("❌ Invalid encrypted code", 'error');
+    }
+}
+
+
+function copyResult() {
+    let result = document.getElementById('result').textContent;
+    navigator.clipboard.writeText(result).then(function() {
+        alert('Copied to clipboard!');
+    }, function() {
+        alert('❌ Could not copy text');
+    });
+}
+
+
+function showMessage(msg, type) {
+    let messageBox = document.getElementById('messageBox');
+    messageBox.textContent = msg;
+    messageBox.style.display = 'flex';
+    
+    if (type === 'success') {
+        messageBox.className = 'msg success-msg';
+    } else {
+        messageBox.className = 'msg';
+    }
+    
+    
+    setTimeout(function() {
+        messageBox.style.display = 'none';
+    }, 3000);
+}
+
+
+function updateKeyDisplay() {
+    document.getElementById('keyDisplay').textContent = currentKey;
+}
+
+
+document.querySelector('#newKey')?.addEventListener('click', function() {
+    this.select();
+});
+
+</script>
+
+</body>
+</html>
