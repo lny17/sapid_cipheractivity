@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CRYPTIX · Professional</title>
+<style>
+/* ---- RESET ---- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background: #0e1e2f;
+    color: #fff;
+    padding: 15px;
+}
+
+/* ---- CARD ---- */
+.card {
+    width: 100%;
+    max-width: 1000px;
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(12px);
+    border-radius: 30px;
+    padding: 30px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5);
+}
+
+/* ---- HEADER ---- */
+h2 {
+    font-size: 2rem;
+    color: #a8d0e6;
+    margin-bottom: 5px;
+}
+.sub {
+    color: #d0e6f2;
+    font-size: 0.95rem;
+    margin-bottom: 25px;
+}
+
+/* ---- GRID ---- */
+.grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+.col {
+    flex: 1 1 300px;
+}
+
+/* ---- KEY PANEL ---- */
+.key-section {
+    background: rgba(20,35,50,0.7);
+    padding: 20px;
+    border-radius: 24px;
+    border: 1px solid #3da7ff;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+.key-label {
+    font-weight: 600;
+    color: #c3e0ff;
+}
+.key-buttons {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+}
+.key-digit {
+    padding: 12px;
+    font-size: 1.3rem;
+    border-radius: 50%;
+    border: 2px solid #3da7ff;
+    background: #1b2c42;
+    color: #c3e0ff;
+    cursor: pointer;
+    transition: 0.1s;
+}
+.key-digit.selected {
+    background: #3da7ff;
+    color: #0d1d2c;
+    font-weight: 700;
+}
+.key-row {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+.key-action {
+    padding: 8px 18px;
+    border-radius: 50px;
+    border: none;
+    background: #3da7ff;
+    color: #fff;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.1s;
+}
+.key-display {
+    background: #0d1a2b;
+    padding: 12px;
+    border-radius: 16px;
+    border: 1px solid #3da7ff;
+    min-height: 40px;
+    color: #c3e0ff;
+}
+
+/* ---- MESSAGE PANEL ---- */
+.input-field {
+    width: 100%;
+    padding: 14px;
+    border-radius: 24px;
+    border: 2px solid #3da7ff;
+    background: #10203a;
+    color: #c3e0ff;
+    margin: 10px 0;
+    font-size: 1.1rem;
+}
+.button-row {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+.primary-btn {
+    flex: 1;
+    padding: 12px;
+    border-radius: 24px;
+    border: none;
+    background: #3da7ff;
+    color: #fff;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.1s;
+}
+
+/* ---- RESULTS ---- */
+.result-row {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-top: 15px;
+}
+.result-area {
+    flex: 1 1 150px;
+    background: rgba(20,35,50,0.7);
+    padding: 15px;
+    border-radius: 20px;
+    border: 1px solid #3da7ff;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+.result-header {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #a8d0e6;
+}
+.result-box {
+    background: #0c1a2b;
+    padding: 12px;
+    border-radius: 12px;
+    font-size: 1.2rem;
+    color: #c3e0ff;
+    min-height: 50px;
+    word-break: break-word;
+    border: 1px solid #3da7ff;
+}
+.error-box {
+    border-color: #ff5a5a;
+    color: #ffaaaa;
+}
+.small-btn {
+    padding: 6px 12px;
+    border-radius: 12px;
+    border: none;
+    background: #3da7ff;
+    color: #fff;
+    cursor: pointer;
+    font-weight: 600;
+}
+.warning-text {
+    color: #ffb0a0;
+    font-size: 0.8rem;
+    margin-top: 5px;
+    text-align: center;
+}
+
+/* ---- RESPONSIVE ---- */
+@media (max-width: 768px) {
+    .grid {
+        flex-direction: column;
+    }
+    .key-row, .button-row {
+        flex-direction: column;
+    }
+    .key-row button, .button-row button {
+        width: 100%;
+    }
+}
+</style>
+</head>
+<body>
+
+<div class="card">
+    <h2>🔐 CRYPTIX</h2>
+    <div class="sub">encrypt · wrong-key error · professional</div>
+
+    <div class="grid">
+        <!-- KEY PANEL -->
+        <div class="col">
+            <div class="key-section">
+                <div class="key-label">secret key</div>
+                <div class="key-buttons" id="keyContainer"></div>
+                <div class="key-row">
+                    <button class="key-action" id="randomKey">random</button>
+                    <button class="key-action" id="clearKey">clear</button>
+                </div>
+                <div class="key-display" id="keyDisplay">no key</div>
+            </div>
+        </div>
+
+        <!-- MESSAGE PANEL -->
+        <div class="col">
+            <input type="text" id="messageInput" class="input-field" placeholder="Enter message">
+            <div class="button-row">
+                <button class="primary-btn" id="encryptBtn">encrypt</button>
+                <button class="primary-btn" id="decryptBtn">decrypt</button>
+                <button class="primary-btn" id="clearMsg">clear</button>
+            </div>
+            <div class="result-row">
+                <div class="result-area">
+                    <div class="result-header">encrypted <button class="small-btn" id="copyBtn">copy</button></div>
+                    <div class="result-box" id="encryptedDisplay">—</div>
+                    <div style="text-align:right;margin-top:5px;"><button class="small-btn" id="pasteToDecryptBtn">paste</button></div>
+                </div>
+                <div class="result-area">
+                    <div class="result-header">decrypted</div>
+                    <div class="result-box" id="decryptedDisplay">—</div>
+                    <div class="warning-text" id="errorMessage"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+// ---- JAVASCRIPT ----
+(() => {
+    let keyNumbers=[], lastEncrypted='', lastKeyUsed='';
+    const keyContainer=document.getElementById('keyContainer');
+    const keyDisplay=document.getElementById('keyDisplay');
+    const messageInput=document.getElementById('messageInput');
+    const encryptedDisplay=document.getElementById('encryptedDisplay');
+    const decryptedDisplay=document.getElementById('decryptedDisplay');
+    const errorMessage=document.getElementById('errorMessage');
+
+    const renderKeys=()=> {
+        keyContainer.innerHTML='';
+        for(let i=1;i<=9;i++){
+            const btn=document.createElement('button');
+            btn.className='key-digit'+(keyNumbers.includes(i)?' selected':'');
+            btn.textContent=i;
+            btn.onclick=()=>{keyNumbers.includes(i)?keyNumbers.splice(keyNumbers.indexOf(i),1):keyNumbers.push(i); updateKeyDisplay(); renderKeys();}
+            keyContainer.appendChild(btn);
+        }
+    };
+
+    const updateKeyDisplay=()=>keyDisplay.textContent=keyNumbers.length?'🔑 '+keyNumbers.join(' · '):'❌ no key';
+
+    const randomKey=()=>{
+        keyNumbers=[]; let available=[1,2,3,4,5,6,7,8,9];
+        let count=Math.floor(Math.random()*5)+4;
+        for(let i=0;i<count;i++){
+            if(!available.length)break;
+            let idx=Math.floor(Math.random()*available.length);
+            keyNumbers.push(available[idx]);
+            available.splice(idx,1);
+        }
+        renderKeys(); updateKeyDisplay();
+    };
+
+    const clearKey=()=>{keyNumbers=[]; renderKeys(); updateKeyDisplay();};
+
+    const encrypt=()=>{
+        if(!messageInput.value || !keyNumbers.length){alert('select key & message'); return;}
+        lastKeyUsed=keyNumbers.join(',');
+        lastEncrypted='';
+        let out='';
+        for(let i=0;i<messageInput.value.length;i++){
+            let c=messageInput.value.charCodeAt(i);
+            if((c>=65&&c<=90)||(c>=97&&c<=122)){
+                let s=keyNumbers[i%keyNumbers.length]; let n=c+s;
+                if(c<=90&&n>90)n-=26; else if(c>=97&&n>122)n-=26;
+                out+=String.fromCharCode(n);
+            }else out+=messageInput.value[i];
+        }
+        lastEncrypted=out; encryptedDisplay.textContent=out; decryptedDisplay.textContent='—'; errorMessage.textContent='';
+    };
+
+    const decrypt=()=>{
+        if(!messageInput.value || !keyNumbers.length){alert('select key & message'); return;}
+        let sameKey=(keyNumbers.join(',')===lastKeyUsed), text=messageInput.value, out='';
+        for(let i=0;i<text.length;i++){
+            let c=text.charCodeAt(i);
+            if((c>=65&&c<=90)||(c>=97&&c<=122)){
+                let s=keyNumbers[i%keyNumbers.length]; let n=c-s;
+                if(c<=90&&n<65)n+=26; else if(c>=97&&n<97)n+=26;
+                out+=String.fromCharCode(n);
+            }else out+=text[i];
+        }
+        if(lastEncrypted && text===lastEncrypted){
+            if(sameKey){decryptedDisplay.className='result-box';
+             decryptedDisplay.textContent=out; errorMessage.textContent='✅ correct key';}
+            else{decryptedDisplay.className='result-box error-box';
+             decryptedDisplay.textContent='⛔ WRONG KEY'; errorMessage.textContent='';}
+        }else{decryptedDisplay.className='result-box'; 
+        decryptedDisplay.textContent=out;
+         errorMessage.textContent='⚠️ unknown source';
+        }
+    };
+
+    const clearAll=()=>{messageInput.value=''; encryptedDisplay.textContent='—'; decryptedDisplay.textContent='—'; errorMessage.textContent=''; lastEncrypted=''; lastKeyUsed=''; decryptedDisplay.className='result-box';};
+
+    const copyEncrypted=()=>{let t=encryptedDisplay.textContent;if(t && t!=='—')navigator.clipboard.writeText(t);};
+    const pasteToDecrypt=()=>{let t=encryptedDisplay.textContent;if(t && t!=='—')messageInput.value=t;};
+
+    document.getElementById('randomKey').onclick=randomKey;
+    document.getElementById('clearKey').onclick=clearKey;
+    document.getElementById('encryptBtn').onclick=encrypt;
+    document.getElementById('decryptBtn').onclick=decrypt;
+    document.getElementById('clearMsg').onclick=clearAll;
+    document.getElementById('copyBtn').onclick=copyEncrypted;
+    document.getElementById('pasteToDecryptBtn').onclick=pasteToDecrypt;
+
+    renderKeys(); updateKeyDisplay();
+})();
+</script>
+</body>
+</html>
